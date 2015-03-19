@@ -40,5 +40,54 @@ It's fine to use an in-memory database (datomic:mem://...) for testing purposes 
 
      ;; Need to explicitly timestamp the auto-generated schema.
      (tx-quiet con (conj schema
-                      {:db/id        #db/id[:db.part/tx]
-                       :db/txInstant     #inst "1970-01-01T00:00:01"}))
+                      {:db/id          #db/id[:db.part/tx]
+                       :db/txInstant   #inst "1970-01-01T00:00:01"}))
+
+## Converting ace dumps to Datomic-log format
+
+This assumes that the acefiles are gzipped, which saves lots of space and certainly won't harm performance.  The log files are also written in gzip format (specifically, sequences of short gzip streams -- which are legal).
+
+     (use 'pseudoace.import)    ;; still needed for some support code
+     (use 'pseudoace.ts-import)
+     (use 'acetyl.parser)
+
+     (import java.io.FileInputStream)
+     (import java.util.zip.GZIPInputStream)
+
+     (def log-dir (file "/work/import1-logs/"))   ;; Must be an empty directory
+     (doseq [fid (range 1 2500) :let [f (str "/Users/tdown/Projects/wormbase247-dump/dump_2015-02-19_A." fid ".ace.gz")]]
+        (println "Doing" f)
+        (doseq [blk (partition-all 200 (ace-seq (ace-reader (GZIPInputStream. (FileInputStream. f)))))]
+          (split-logs-to-dir imp blk log-dir)))
+
+## Sorting log segments
+
+This bit is currently done at the command-line.  Some segments take a while to sort -- it may be possible to improve this by throwing RAM at the problem...
+
+     for i in `ls *.edn.gz`; do 
+         bn=`basename $i .edn.gz`; 
+         echo $bn; 
+         gzip -dc $bn.edn.gz | sort -T sort-temp -k1,1 -s | gzip -c >$bn.edn.sort.gz; 
+     done
+     
+## Playing logs back into Datomic
+
+     (def log-files (->> (.listFiles log-dir)
+                         (filter #(.endsWith (.getName %) ".edn.sort.gz"))
+                         (sort-by #(.getName %))))
+
+     (doseq [f log-files]
+        (println "Playing" (.getName f))
+        (play-logfile con (GZIPInputStream. (FileInputStream. f))))
+
+Once all the log segments are replayed, your DB is ready to test.  Once you're happy with it, you'll probably want to do:
+
+     (d/transact con [{:db/id #db/id[:db.part/user] 
+                       :db/excise :importer/temp}])
+
+To clear-out all the import scaffolding IDs.  Note that while the transaction will complete very quickly, the actual excision job runs asynchronously and will take quite a while (1 hour?).  You'll still see the :importer/temp attributes until the whole excision has completed.
+
+Finally, the DB storage will be quite big at this point.  You can save much space by doing a `datomic backup-db`, then a `datomic restore-db` into clean-storage.
+
+(It's possible that judicious use of `gc-storage` would avoid this, but hasn't yet been tested.)
+
