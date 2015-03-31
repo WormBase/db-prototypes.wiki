@@ -12,15 +12,15 @@ Currently, there aren't any command-line driver scripts (although they would be 
       (use 'pseudoace.model)
       (use 'pseudoace.model2schema)
 
-      (def models (parse-models (reader "models.wrm.WS247.annot")))
+      (def models (parse-models (reader "models/models.wrm.WS248.annot")))
       (def schema (mapcat model->schema models))
 
 ## Creating the DB and loading them schema
 
 It's fine to use an in-memory database (datomic:mem://...) for testing purposes so long as you're not planning to load the whole database.
 
-      (require 'datomic.api :as d)
-      (def uri "datomic:free://localhost/wb247-imp1")
+      (require '[datomic.api :as d])
+      (def uri "datomic:free://localhost/wb248-imp1")
       (d/create-database uri)
       (def con (d/connect uri))
 
@@ -31,12 +31,12 @@ It's fine to use an in-memory database (datomic:mem://...) for testing purposes 
          nil)
 
      (use 'pseudoace.metadata-schema)
-     (use 'pseudoace.location-schema)
+     (use 'pseudoace.locatable-schema)
      
      ;; Built-in schemas include explicit 1970-01-01 timestamps.
      (tx-quiet con metaschema)      ; pace namespace, used by importer
      (tx-quiet con basetypes)       ; Datomic equivalents for some ACeDB builtin types
-     (tx-quiet con location-schema)
+     (tx-quiet con locatable-schema)
 
      ;; Need to explicitly timestamp the auto-generated schema.
      (tx-quiet con (conj schema
