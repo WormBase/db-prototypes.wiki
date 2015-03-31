@@ -43,6 +43,19 @@ It's fine to use an in-memory database (datomic:mem://...) for testing purposes 
                       {:db/id          #db/id[:db.part/tx]
                        :db/txInstant   #inst "1970-01-01T00:00:01"}))
 
+## Making a datomic-schema view of the schema
+
+Not required, but potentially useful to see what's going on.
+
+     (use 'pseudoace.schema-datomic)
+     (use 'pseudoace.utils)
+     (use 'clojure.pprint)
+     
+     (with-outfile "schema248.edn"
+        (doseq [s (schema-from-db (d/db con))]
+          (pprint s)
+          (println)))
+
 ## Converting ace dumps to Datomic-log format
 
 This assumes that the acefiles are gzipped, which saves lots of space and certainly won't harm performance.  The log files are also written in gzip format (specifically, sequences of short gzip streams -- which are legal).
