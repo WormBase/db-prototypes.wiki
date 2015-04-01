@@ -20,7 +20,7 @@ Currently, there aren't any command-line driver scripts (although they would be 
 It's fine to use an in-memory database (datomic:mem://...) for testing purposes so long as you're not planning to load the whole database.
 
       (require '[datomic.api :as d])
-      (def uri "datomic:free://localhost/wb248-imp1")
+      (def uri "datomic:free://localhost:4334/wb248-imp1")
       (d/create-database uri)
       (def con (d/connect uri))
 
@@ -68,14 +68,19 @@ This assumes that the acefiles are gzipped, which saves lots of space and certai
      (import java.util.zip.GZIPInputStream)
 
      (def log-dir (file "/work/import1-logs/"))   ;; Must be an empty directory
-     (doseq [fid (range 1 2500) :let [f (str "/Users/tdown/Projects/wormbase247-dump/dump_2015-02-19_A." fid ".ace.gz")]]
+     (doseq [fid (range 1 2500) 
+             :let [f (str "/Users/tdown/Projects/wormbase247-dump/dump_2015-02-19_A." fid ".ace.gz")]]
         (println "Doing" f)
-        (doseq [blk (partition-all 200 (ace-seq (ace-reader (GZIPInputStream. (FileInputStream. f)))))]
+        (doseq [blk (->> (FileInputStream. f)
+                         (GZIPInputStream.)
+                         (ace-reader)
+                         (ace-seq)
+                         (partition-all 200))]
           (split-logs-to-dir imp blk log-dir)))
 
 ## Sorting log segments
 
-This bit is currently done at the command-line.  Some segments take a while to sort -- it may be possible to improve this by throwing RAM at the problem...
+This bit is currently done from the shell.  Some segments are large and take a while to sort -- it may be possible to improve this by throwing RAM at the problem...
 
      for i in `ls *.edn.gz`; do 
          bn=`basename $i .edn.gz`; 
