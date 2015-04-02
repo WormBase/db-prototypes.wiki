@@ -87,6 +87,8 @@ This bit is currently done from the shell.  Some segments are large and take a w
          echo $bn; 
          gzip -dc $bn.edn.gz | sort -T sort-temp -k1,1 -s | gzip -c >$bn.edn.sort.gz; 
      done
+
+(NEXT TIME: does using "sort -s" help?)
      
 ## Playing logs back into Datomic
 
