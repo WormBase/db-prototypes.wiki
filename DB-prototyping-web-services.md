@@ -1,0 +1,40 @@
+The pseudoace package contains a web server which implements a number of potentially-interesting prototypes, notably.  There's usually an instance running at db.wormbase.org:8120.
+
+- [TrACeView](http://db.wormbase.org:8120/view/gene/WBGene00004013): A "tree view" display and editor of Wormbase-ish objects in Datomic.
+- [Colonnade](http://db.wormbase.org:8120/colonnade), a simple query-builder interface inspired by TableMaker.
+- Implementations of the WormBase REST API for most gene-page widgets.
+- A few direct HTML widget implementations (not currently maintained).
+
+## Running the server
+
+Requirements are:
+
+- java 7 or later
+- [Leiningent](http://leiningen.org/)
+
+Check out:
+
+        https://github.com/wormbase/db
+
+Then:
+
+          cd pseudoace
+          lein deps             # Fetch dependencies
+          lein cljsbuild once   # Build JS for TrACeView and Colonnade
+          lein repl             # Will download dependencies the start an interactive clojure session.
+
+At the clojure prompt:
+
+         (use 'web.trace)
+
+By default, the server will run on port 8120.  You can specify a different port using the TRACE_PORT environment variable.
+
+## User accounts
+
+User accounts are needed to access Colonnade and the editor functionality of TrACeView.  To add a new account:
+
+        (use 'web.users)
+        (require '[datomic.api :as d])
+        (d/transact con (adduser "thomas" "super-seekrit-passwd"))
+
+...where `con` is a connection to the database (will be defined if you've previously done a `(use 'web.trace)`
