@@ -6,7 +6,7 @@ We should consider creating namespaces and attributes for attributes which have 
                 (if-let [species (species-ident obj)]
                    ...  ))
 
-There is a trade-off, though: using per-class attributes does give some extra semantic and indexing power, in that if we've got a species, we know that `[?gene :gene/species ?species]` will efficiently give us genes, with no need for extra filtering.  (It may be possible to emulate this without using separate attributes by taking advantage of the fact that we've got our entity IDs partitioned by class).
+There is a trade-off, though: using per-class attributes does give some extra semantic and indexing power, in that if we've got a species, we know that `[?gene :gene/species ?species]` will efficiently give us genes, with no need for extra filtering.  (It may be possible to emulate this without using separate attributes by taking advantage of the fact that we've got our entity IDs partitioned by class, so attributes for a given class should always be co-located in the AEVT index).
 
 ## Things that are already done via common namespaces
 
