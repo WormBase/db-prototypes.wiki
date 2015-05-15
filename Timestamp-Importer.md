@@ -67,6 +67,7 @@ This assumes that the acefiles are gzipped, which saves lots of space and certai
      (import java.io.FileInputStream)
      (import java.util.zip.GZIPInputStream)
 
+     (def imp (importer con))                     ;; Helper object, holds a cache of schema data.
      (def log-dir (file "/work/import1-logs/"))   ;; Must be an empty directory
      (doseq [fid (range 1 2500) 
              :let [f (str "/Users/tdown/Projects/wormbase247-dump/dump_2015-02-19_A." fid ".ace.gz")]]
@@ -87,8 +88,6 @@ This bit is currently done from the shell.  Some segments are large and take a w
          echo $bn; 
          gzip -dc $bn.edn.gz | sort -T sort-temp -k1,1 -s | gzip -c >$bn.edn.sort.gz; 
      done
-
-(NEXT TIME: does using "sort -s" help?)
      
 ## Playing logs back into Datomic
 
