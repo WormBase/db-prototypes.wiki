@@ -77,7 +77,7 @@ This assumes that the acefiles are gzipped, which saves lots of space and certai
 
      (def imp (importer con))                     ;; Helper object, holds a cache of schema data.
      (def log-dir (file "/work/import1-logs/"))   ;; Must be an empty directory
-     (doseq [fid (range 1 2500) 
+     (doseq [fid (range 1 2500)    ;; highest dump-file number + 1.
              :let [f (str "/Users/tdown/Projects/wormbase247-dump/dump_2015-02-19_A." fid ".ace.gz")]]
         (println "Doing" f)
         (doseq [blk (->> (FileInputStream. f)
