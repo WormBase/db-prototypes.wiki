@@ -106,7 +106,9 @@ Once all the log segments are replayed, your DB is ready to test.  Once you're h
 
 To clear-out all the import scaffolding IDs.  Note that while the transaction will complete very quickly, the actual excision job runs asynchronously and will take quite a while (1 hour?).  You'll still see the :importer/temp attributes until the whole excision has completed.
 
-Finally, the DB storage will be quite big at this point.  You can save much space by doing a `datomic backup-db`, then a `datomic restore-db` into clean-storage.
+Finally, the DB storage will be quite big at this point.  You can save much space by doing a `datomic backup-db`, then a `datomic restore-db` into clean storage.
 
-(It's possible that judicious use of `gc-storage` would avoid this, but hasn't yet been tested.)
+Running gc-storage occasionally during the log-replay phase helps keep storage requirements down somewhat, but they'll still climb to be substantially higher than reimporting the finished database into clean storage.  Note that gc-storage may take several hours -- watch the logs for :kv-cluster/delete events to see how things are going.
+
+It's definitely worth running gc-storage before excising the scaffolding IDs, and (if you're not doing a full dump and restore) afterwards as well.
 
