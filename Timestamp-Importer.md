@@ -2,6 +2,14 @@
 
 NB. please use this in preference to the original importer -- there's little difference in performance, it sidesteps some issues which made the old importer memory-intensive when handling very large objects, and the old importer is no longer maintained.
 
+## Preparation
+
+The importer process uses a dump of the target ACeDB -- it never actually connects to ACeDB directly.  Make a dump from the xace "admin" menu, being sure to include timestamps.  It's fine to include comments as well, but they will be ignored by the importer.
+
+Once the dump is complete, I usually compress it with gzip (ace files are huge!).  Make a note of the highest dump-file number.
+
+TODO: Is it possible to make suitable dumps using tace?
+
 ## Environment
 
 Currently, there aren't any command-line driver scripts (although they would be reasonably straightforward to add if there's demand).  But for now, the expectation is that you'll run most of this from a Clojure REPL.  Either type `lein repl` at the command line, or use a REPL interface of your choice (e.g. CIDER if you like Emacs, Cursive if you prefer a newfangled GUI).
