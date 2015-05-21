@@ -25,9 +25,13 @@ Then:
 
 At the clojure prompt:
 
-         (use 'web.trace)
+         (use 'web.core)
 
-By default, the server will run on port 8120.  You can specify a different port using the TRACE_PORT environment variable.
+
+## Environment variables
+
+       TRACE_PORT     Port to bind (default 8210)
+       TRACE_DB       URI of a Datomic database
 
 ## User accounts
 
