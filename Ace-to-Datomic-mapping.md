@@ -40,9 +40,27 @@ For every ACeDB class, we create a corresponding "class-identifier" attribute wi
 Note that identity attributes are considerably more flexible than AceDB object names, in that:
 
 - The don't have to be strings.
-- You can have multiple identity attributes on a single object.
+- You can have multiple identity attributes on a single object (i.e. several independent identity schemes addressing the same underlying collection of objects).
+
+Neither of these are needed in a straight AceDB port, but could be useful in the future.
 
 ## Simple attributes
+
+A tag followed by a single variable is translated into a simple attribute in Datomic.  The type mapping here is mostly straightforward
+
+         Text      -> :db.type/string
+         ?Text     -> :db.type/string with indexing enabled
+         Int       -> :db.type/long
+         Float     -> :db.type/float
+         DateType  -> :db.type/instant
+
+AceDB object references translate to `:db.type/ref` attributes.  There is a little subtlety here, though: in AceDB, bidirectional links between objects are created by specifying a tag at each end and linking them up with XREFs.  This results in duplication of data (but mostly managed by AceDB).  In Datomic, all entity-to-entity relationships are traversable efficiently in both directions (using the VAET index for reverse traversal), so doubling up the links would be useless.  Therefore it's necessary to pick a primary direction for each object-to-object link and only model this in Datomic.  This is currently controlled by [hints in the augmented models file](Augmented-model-file#xref-directionality).
+
+There's also a special case of a bare leaf tag, e.g.
+
+       ...example
+
+this is translated into a `:db.type/boolean` attribute.  AceDB doesn't have a real boolean type, but presence of the tag is translated into `true` values in Datomic, while absence of the tag means the attribute will not be created in the Datomic import.
 
 ## Component attributes
 
