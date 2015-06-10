@@ -13,8 +13,18 @@ We therefore distinguish between "internal tags" in the Ace models (those which 
 
 Leaf tags are Evidence, Version, CGC_name, Sequence_name, Public_name, Database, Species, and Well_ordered, while internal tags are Identity, Name, DB_info, and Map_info.  This rule is sufficient to convert most Ace models into a sensible triple-store model.  The one notable exception is "enum-like structures" (see below).
 
-## Object identity
+Because AceDB requires tags to be unique within a class, the set of leaf tags within a class are guaranteed to be uniquely named.  In most cases, their names are also reasonably self-explanatory.  However, there are a few leaf tags with names that only make sense in the context of one or more preceding tags, e.g.:
 
+     ?Gene Disease_info Experimental_model ?DO_term
+                        Potential_model ?DO_term
+
+and these will need to be re-named.  The Datomic schema generator allows Datomic attribute names to be [explicitly specified](Augmented-model-file#alternate-name-annotations) in such cases.
+
+## Making names Datomic-friendly
+
+Datomic attribute identifiers are canonically all-lower-case, and use hyphens as word-separators.  Use of underscores, while not prohibited, is generally avoided both for stylistic reasons (Datomic has some LISP heritage) and because underscores are used to indicate reverse-traversal of attributes in the Datomic entity API.
+
+## Object identity
 ## Simple attributes
 
 ## Component attributes
