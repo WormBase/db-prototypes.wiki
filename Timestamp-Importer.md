@@ -51,6 +51,10 @@ It's fine to use an in-memory database (datomic:mem://...) for testing purposes 
                       {:db/id          #db/id[:db.part/tx]
                        :db/txInstant   #inst "1970-01-01T00:00:01"}))
 
+     (tx-quiet con locatable-extras) ; pace metadata for locatable schema,
+                                     ; needs to be transacted after the main
+                                     ; schema.
+
 ## Making a datomic-schema view of the schema
 
 Not required, but potentially useful to see what's going on.
@@ -84,7 +88,8 @@ This assumes that the acefiles are gzipped, which saves lots of space and certai
                          (GZIPInputStream.)
                          (ace-reader)
                          (ace-seq)
-                         (partition-all 200))]
+                         (partition-all 20))]   ;; Larger block size may be faster if
+                                                ;; you have plenty of memory.
           (split-logs-to-dir imp blk log-dir)))
 
 ## Sorting log segments
