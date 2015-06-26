@@ -96,7 +96,13 @@ So, to give a concrete example, the model:
 
 And some typical data using this schema might look like:
 
-
+   {:gene/id "WBGene00003020"
+    :gene/version-change [
+       {:gene.version-change/version   1
+        :gene.version-change/date      #inst "2004-04-07T12:29:30"
+        :gene.version-change/person    [:person/id "WBPerson1971"]
+        :gene-history-action/imported  "Initial conversion from geneace"}
+    ]}
 
 ## Cardinality
 
