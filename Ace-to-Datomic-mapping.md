@@ -58,9 +58,9 @@ AceDB object references translate to `:db.type/ref` attributes.  There is a litt
 
 There's also a special case of a bare leaf tag, e.g.
 
-       ...example
+       ?Gene Map_info Well_ordered
 
-this is translated into a `:db.type/boolean` attribute.  AceDB doesn't have a real boolean type, but presence of the tag is translated into `true` values in Datomic, while absence of the tag means the attribute will not be created in the Datomic import.
+this is translated into a `:db.type/boolean` attribute.  AceDB doesn't have a real boolean type, but presence of the tag is translated into `true` values in Datomic, while absence of the tag means the attribute will not be created in the Datomic import.  Boolean attributes are always :db.cardinality/one (Datomic supports cardinality-many boolean attributes for reasons of symmetry, but they're not terribly useful...)
 
 ## Component attributes
 
