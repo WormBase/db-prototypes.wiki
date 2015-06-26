@@ -64,6 +64,40 @@ this is translated into a `:db.type/boolean` attribute.  AceDB doesn't have a re
 
 ## Component attributes
 
+A leaf tag becomes a component attribute if:
+
+- It's followed by more than one variable node (e.g. pMap ?Contig Int Int)
+- It's followed by a hash-model (regardless of the number of "positional" variable nodes).
+
+Consider the model:
+
+       ?Gene Version_change Int UNIQUE DateType UNIQUE ?Person #Gene_history_action
+
+This results in:
+
+- An attribute linking a gene to a Version change component (`:gene/version-change`) -- hereafter, the "component attribute".
+- A namespace for the positional values of a version-change record (`gene.version-change`)
+- An attribute within that namespace for each positional value.
+
+By default, the value attributes are named based on their types, vut this can be overriden based on naming hints in the augmented models file.
+
+Note that there aren't any schema elements directly reflecting the hash-model.  The schema generator will have given that model its own namespace (in this case "gene-history-action") and attributes from that namespace can be used directly.  But for the benefit of curation tools, etc., namespaces referred to by hash-models are recorded in `:pace/use-ns` attributes on the component entities.
+
+So, to give a concrete example, the model:
+
+      ?Gene History Version_change Int ^version UNIQUE DateType ^date UNIQUE Person ^person #Gene_history_action
+
+(note this now has name hints), yields the following attributes:
+
+- `:gene/version-change`          (`:db.type/ref, :db/isComponent`)
+- `:gene.version-change/version`  (`:db.type/long`)
+- `:gene.version-change/date`     (`:db.type/instant`)
+- `:gene.version-change/person`   (`:db.type/ref`)
+
+And some typical data using this schema might look like:
+
+
+
 ## Cardinality
 
 ## Enum-like structures
