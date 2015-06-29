@@ -30,15 +30,28 @@ At the clojure prompt:
 
 ## Environment variables
 
-       TRACE_PORT     Port to bind (default 8210)
-       TRACE_DB       URI of a Datomic database
+       TRACE_PORT                   Port to bind (default 8210)
+       TRACE_DB                     URI of a Datomic database
+       TRACE_REQUIRE_LOGIN          Require authentication for all pages.
+       TRACE_ACCEPT_REST_QUERY      Provide an /api/query end-point compatible with the standard Datomic REST adapter.
+       TRANCE_ENABLE_CURATION_FORMS Enable "name-server" style curation forms.
+
+## Extra bits of schema for supporting prototype curation tools.
+
+        (use 'web.users)
+        (use 'wb.curation-schema)
+        (require '[datomic.api :as d])
+
+        @(d/transact con users-schema)
+        @(d/transact con (butlast curation-schema))
+        @(d/transact con (butlast curation-init))
+        @(d/transact con (butlast curation-fns))
 
 ## User accounts
 
 User accounts are needed to access Colonnade and the editor functionality of TrACeView.  To add a new account:
 
-        (use 'web.users)
-        (require '[datomic.api :as d])
-        (d/transact con (adduser "thomas" "super-seekrit-passwd"))
 
-...where `con` is a connection to the database (will be defined if you've previously done a `(use 'web.trace)`
+        @(d/transact con (adduser "thomas" "super-seekrit-passwd"))
+
+...where `con` is a connection to the database (will be defined if you've previously done a `(use 'web.core)`
