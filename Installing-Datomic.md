@@ -24,9 +24,22 @@ Java 7 is the minimum requirement.  Java 8 will give better performance.  Histor
 
 ## Transactor config.
 
+There's a sample config file in `config/samples/free-transactor-template.properties`.  This is generally pretty sensible *except* that it's set up for small dev instances rather than production (please don't try importing WormBase into a 1GiB "dev laptop" transactor).  Copy the template to somewhere more sensible (I use `config/transactor.properties`) and edit the `memory-index-threshold`, `memory-index-max`, and `object-cache-max` values (there are suggestions for a 4GiB production instance in the config file template).
+
+You can set explicit values for `log-dir` and `data-dir` if they're helpful, or just leave them.
+
+Note that, in addition to the config file, the transactor startup script also consults the environment variable `XMX` for a Java heap size.  To configure a 4GiB heap,
+
+      export XMX=-Xmx4G
+
 ## Ports
 
 By default, Datomic Free binds ports 4334 (main Datomic message-bus port), 4335 and 4336 (both relating to the storage).  Datomic expects access control to be implemented elsewhere in the stack, so we don't want these ports open to the public.
 
 ## Running it
 
+It's straightforward to start the transactor from a shell.  I prefer this for experimentation and testing.
+
+      bin/transactor config/transactor.properties
+
+For production purposes, you probably want the transactor to run at system startup.  There's a daemontools-style init script [here](https://github.com/WormBase/db/blob/master/pseudoace/init-scripts/datomic) which might be helpful (check the environment variables at the top before starting).
