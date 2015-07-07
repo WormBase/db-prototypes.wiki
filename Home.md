@@ -27,3 +27,4 @@ Documentation on the "pseudoace" system for ACeDB-like data in Datomic.
 
 - [[Moving data onto transactions]]
 - [[Common attributes]]
+- [[Things to try]]
