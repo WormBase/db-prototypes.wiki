@@ -20,7 +20,7 @@ Documentation on the "pseudoace" system for ACeDB-like data in Datomic.
 - [[Running the web services|DB prototyping web services]]
 - [[Augmented model file]]
 
-- [[Tree viewer + editor]]
+- [[Tree viewer and editor]]
 - [[Colonnade]] (query system)
 - [[Curation forms]] (Name server replacement, etc.)
 
