@@ -5,6 +5,7 @@ Documentation on the "pseudoace" system for ACeDB-like data in Datomic.
 - [Datomic](http://www.datomic.com/)
 - ["Day of Datomic" training videos](http://www.datomic.com/training.html)
 - [Learn Datalog Today](http://www.learndatalogtoday.org/) -- somewhat dated but still a nice intro.
+- [Datomic Best Practices](http://docs.datomic.com/best-practices.html)
 
 ## Conceptual
 
