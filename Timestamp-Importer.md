@@ -21,7 +21,7 @@ Currently, there aren't any command-line driver scripts (although they would be 
       (use 'pseudoace.model2schema)
 
       (def models (parse-models (reader "models/models.wrm.WS248.annot")))
-      (def schema (mapcat model->schema models))
+      (def schema (models->schema models))
 
 ## Creating the DB and loading them schema
 
