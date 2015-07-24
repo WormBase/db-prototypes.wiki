@@ -31,6 +31,14 @@ At the clojure prompt:
 ## Environment variables
 
        TRACE_PORT                   Port to bind (default 8210)
+       TRACE_SSL_PORT               Port on which to run an HTTPS service (optional)
+       TRACE_SSL_KEYSTORE           Path of a .jks file containing certificates
+       TRACE_SSL_PASSWORD           Password to use when accessing the keystore
+
+       TRACE_OAUTH2_CLIENT_ID       From OAuth provider (if using federated login)
+       TRACE_OAUTH2_CLIENT_SECRET   From OAuth provider (if using federated login)
+       TRACE_OAUTH2_REDIRECT_DOMAIN Public URL that the server is running on.
+
        TRACE_DB                     URI of a Datomic database
        TRACE_REQUIRE_LOGIN          Require authentication for all pages.
        TRACE_ACCEPT_REST_QUERY      Provide an /api/query end-point compatible with the standard Datomic REST adapter.
