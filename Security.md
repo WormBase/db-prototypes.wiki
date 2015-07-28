@@ -9,5 +9,9 @@ To work around this, we segregate client types by authentication mechanism:
 
 The expectation is that all traffic should be encrypted (HTTPS), although this isn't currently enforced.
 
+## Database support
+
+## Creating certificates
+
 ## TODO: Running on privileged ports.
 
