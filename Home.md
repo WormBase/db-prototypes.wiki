@@ -12,6 +12,7 @@ Documentation on the "pseudoace" system for ACeDB-like data in Datomic.
 - [[Ace to Datomic Mapping]]
 - [[Locatables]]
 - [[Homologies]]
+- [[Security]]
 
 ## Guides
 
