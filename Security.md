@@ -7,9 +7,27 @@ To work around this, we segregate client types by authentication mechanism:
 - Web-based users are expected to authenticate with OAuth2 (currently using Google as the provider since this allows us to use wormbase.org accounts -- switching to another provider would be easy, though).
 - Scripts are expected to authenticate with HTTPS client certificates.
 
-The expectation is that all traffic should be encrypted (HTTPS), although this isn't currently enforced.
+The expectation is that all traffic should be encrypted (HTTPS), although this isn't currently enforced (change this once we have properly-signed SSL certificates).
+
+## Implementation
+
+
 
 ## Database support
+
+Users are identified by entities in the main database (would be reasonably straightforward to switch to using a secondary DB for users if required).  The following attributes are allowed.
+
+    :user/name (string)       ;; Human-readable name token for user/password login systems
+    :user/email (string)      ;; E-mail address for OAuth2-based login
+    :user/x500-cn (string)    ;; CN of an SSL client certificate than can be used for login
+    :user/bcrypt-passwd (string) ;; bcrypt-encoded password (deprecated)
+    :user/wbperson (ref)      ;; reference to a Person entity
+
+The `:user/wbperson` attribute is currently also treated as a "this user has curation rights".
+
+## Roles
+
+Friend supports roles.  These could be stored in the database in the same was they were for namedb, but currently aren't used in the main curation system.
 
 ## Creating certificates
 
