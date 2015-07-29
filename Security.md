@@ -29,7 +29,7 @@ Users are identified by entities in the main database (would be reasonably strai
 
 The `:user/wbperson` attribute is currently also treated as a "this user has curation rights".
 
-## Roles
+## Roles (TBD???)
 
 Friend supports roles.  These could be stored in the database in the same was they were for namedb, but currently aren't used in the main curation system.
 
@@ -37,3 +37,20 @@ Friend supports roles.  These could be stored in the database in the same was th
 
 ## TODO: Running on privileged ports.
 
+At some point, it would be nice to run the system on port 443 to get non-horrible URLs (also, not 100% sure signed certificates for HTTPS on non-standard ports will work properly).  At this point, just using an in-process Jetty HTTP/HTTPS connector might not cut it any more.  We almost certainly **don't** want to go down the path of having the TrACe backend process running as root!
+
+Options look like:
+
+#### Use a front end server (Apache httpd?  nginx?) to terminate the public connections, forward requests to a TrACe HTTP server running on a private port.
+
+This means that Apache would be checking the client certificates (and certifificates would have to be stored somewhere Apache can see them!).  We'd need to pass certificate validation and distinguished-name information to the backend in headers.  Apache config to do this is [here](http://www.gossamer-threads.com/lists/apache/users/377593).  We'd also need some support in the backend (probably some simple ring middleware) to retrieve the SSL data from the headers.
+
+#### [mod_jk](https://tomcat.apache.org/connectors-doc/reference/apache.html)
+
+There's a dedicated protocol (AJP) for communication between a front end server (usually Apache) and the Tomcat servlet container.  This has some dedicated mechanisms for forwarding SSL information, so might be neater than using HTTP.  But don't have any direct experience (and would require using Tomcat rather than Jetty).
+
+#### Port forwarding
+
+This might be the simplest option, if there aren't any administrative objections.
+
+Just use iptables to route port 443 and 80 traffic to high-numbered ports [Jetty docs](https://wiki.eclipse.org/Jetty/Howto/Port80).  In this case, we can go on using Jetty to terminate the SSL connections, so no further complications.
