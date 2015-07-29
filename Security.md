@@ -11,7 +11,11 @@ The expectation is that all traffic should be encrypted (HTTPS), although this i
 
 ## Implementation
 
+The authentication system is implemented with [friend](https://github.com/cemerick/friend) and [friend-oauth2](https://github.com/ddellacosta/friend-oauth2).  There is a custom friend workflow in the web.ssl namespace for authentication using SSL client certs.
 
+`web.anti-forgery` contains a slightly-modified version of the standard `ring-anti-forgery` middleware, which trusts any request that is accompanied by a client certificate.
+
+It should be possible to add additional friend authentication workflows to the stack in the usual manner, but remember to consider interactions with the anti-CSRF layer.
 
 ## Database support
 
