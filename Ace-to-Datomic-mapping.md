@@ -114,4 +114,18 @@ Attributes storing positional values within a component are always cardinality-o
 
 ## Enum-like structures
 
+## XREFing basics
+
+## XREFs in hash models
+
+AceDB allows XREFs out of hash models.  These are potentially problematic for the ace->datomic mapping, since we want to know the type of object at each end of the XREF.  Theoretically, a hash model with an XREF which gets used in multiple classes could lead to an XREF attribute in Datomic which allows objects of more than one class at the outbound end.
+
+Fortunately, this flexibility isn't used in WormBase.  Currently, there are outbound XREFs in the following hashes:
+
+      #Multi_counts -- only used in ?Multi_pt_data
+      #Mass_spec_data -- only used in ?Mass_spec_peptide
+      #Interactor_info -- only used in ?Interaction
+
+...so no issues with multiple classes.  However, the tooling wants to know the classes for each end of the XREF, and this is hard to infer from the models file.  Currently, the schema generator sets the :pace.xref/obj-ref property to the "class" of the hash model, which is wrong but hard to fix.  Instead, we set the correct :pace.xref/obj-ref in the schema-fixups.
+
 ## Outstanding issues
