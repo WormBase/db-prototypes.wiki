@@ -40,6 +40,7 @@ It's fine to use an in-memory database (datomic:mem://...) for testing purposes 
 
      (use 'pseudoace.metadata-schema)
      (use 'pseudoace.locatable-schema)
+     (use 'pseudoace.wormbase-schema-fixups)
      
      ;; Built-in schemas include explicit 1970-01-01 timestamps.
      (tx-quiet con metaschema)      ; pace namespace, used by importer
@@ -54,6 +55,8 @@ It's fine to use an in-memory database (datomic:mem://...) for testing purposes 
      (tx-quiet con locatable-extras) ; pace metadata for locatable schema,
                                      ; needs to be transacted after the main
                                      ; schema.
+
+     (tx-quiet con schema-fixups)
 
 ## Making a datomic-schema view of the schema
 
