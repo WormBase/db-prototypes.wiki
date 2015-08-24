@@ -1,6 +1,7 @@
 # Timestamp importer
 
-NB. please use this in preference to the original importer -- there's little difference in performance, it sidesteps some issues which made the old importer memory-intensive when handling very large objects, and the old importer is no longer maintained.
+
+NB. please use [this](https://github.com/WormBase/db/blob/master/pseudoace/src/clj/pseudoace/ts_import.clj) in preference to the original importer -- there's little difference in performance, it sidesteps some issues which made the [old importer](https://github.com/WormBase/db/blob/master/pseudoace/src/clj/pseudoace/import.clj) memory-intensive when handling very large objects, and the old importer is no longer maintained.
 
 ## Preparation
 
