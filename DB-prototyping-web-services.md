@@ -45,6 +45,7 @@ At the clojure prompt:
        TRANCE_ENABLE_CURATION_FORMS Enable "name-server" style curation forms.
 
 ## Extra bits of schema for supporting prototype curation tools.
+## This should already have been run, so should probably be removed from this page
 
         (use 'web.users)
         (use 'wb.curation-schema)
