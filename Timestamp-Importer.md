@@ -7,7 +7,13 @@ NB. please use [this](https://github.com/WormBase/db/blob/master/pseudoace/src/c
 
 The importer process uses a dump of the target ACeDB -- it never actually connects to ACeDB directly.  Make a dump from the xace "admin" menu, being sure to include timestamps.  It's fine to include comments as well, but they will be ignored by the importer.
 
-Once the dump is complete, I usually compress it with gzip (ace files are huge!).  Make a note of the highest dump-file number.
+Once the dump is complete, I usually compress it with gzip (ace files are huge! - compressed ~ 2.2G).  Make a note of the highest dump-file number.
+
+On the development server you can run the following command to get the latest release:
+
+     tar -zcvf acedb-WS25-2015-09-04.tar.gz /usr/local/wormbase/tmp/staging/<release>/acedmp
+
+Then secure copy the file onto the machine you are working on
 
 TODO: Is it possible to make suitable dumps using tace?
 
