@@ -90,3 +90,29 @@ The data storage file will not get any smaller, but space within it is available
         # Transactor must be running on the 'acedb' machine.
         % bin/datomic -Xmx4g -Xms4g restore-db "file:/nfs/panda/ensemblgenomes/wormbase/tmp/database_name_dump" "datomic:free://localhost:4334/name_of_database"
         # Time: 15 mins for geneace
+
+## Start a transactor
+
+The transactor Must be running for you to do most database operations.
+
+### Starting the transactor on 'hopi'
+
+        % screen -S transactor -h 10000				;; start a screen or tmux session for the transactor to run in
+        % cd /mnt/data/datomic-free-0.9.5130
+        # If the config file doesn't exist
+        % sudo cp samples/free-transactor-template.properties  transactor.properties
+        % sudo chgrp opsworks transactor.properties
+        % sudo chmod g+w transactor.properties
+        # Edit the config file to contain the 'Recommended settings for -Xmx4g production usage' values.
+        # 4Gb should be OK for the full database. If not, try 6Gb.
+        % export XMX=-Xmx4G
+        % sudo  bin/transactor -Xmx4G -Xms4G config/transactor.properties &
+
+### Starting the transactor on the 'acedb' machine
+
+        % screen -S transactor -h 10000				;; start a screen or tmux session for the transactor to run in
+        % become wormbase
+        % cd $WORM_PACKAGES/datomic-free
+        % setenv XMX '-Xmx4G'
+        % bin/transactor -Xmx4G -Xms4G config/samples/free-transactor-template.properties &
+
