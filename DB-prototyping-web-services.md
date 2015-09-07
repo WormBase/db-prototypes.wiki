@@ -26,11 +26,9 @@ Then:
           % /mnt/data/bin/lein deps             # Fetch dependencies
           % /mnt/data/bin/lein cljsbuild once   # Build JS for TrACeView and Colonnade
           % /mnt/data/bin/lein repl             # Will download dependencies then start an interactive clojure session.
-
-At the clojure prompt:
-
-         ;; leave this running in the screen or tmux session
-         (use 'web.core)
+          ;; At the clojure prompt:
+          ;; leave this running in the screen or tmux session
+          (use 'web.core)
 
 
 ## Environment variables
