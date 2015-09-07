@@ -230,5 +230,50 @@ Once you're happy with it, you'll probably want to do:
 
 To clear-out all the import scaffolding IDs.  Note that while the transaction will complete very quickly, the actual excision job runs asynchronously and will take quite a while (1 hour?).  You'll still see the :importer/temp attributes until the whole excision has completed.
 
+## Backup and Restore
+
 Finally, the DB storage will be quite big at this point.  You can save much space by doing a `datomic backup-db`, then a `datomic restore-db` into clean storage.
+
+Basically: backup-db, kill the transactor, delete the "data" directory, restart the transactor, then run restore-db.
+
+
+### To backup a database
+
+The transactor must be running.
+
+Shut down all unused repls and groovey shells using up memory otherwise you will run out of memory.
+
+Make the dump directory and set it to be group writeable, then dump into it:
+
+        % sudo mkdir /mnt/data/datomic-dumps/WS250_dump
+        % sudo chgrp opsworks /mnt/data/datomic-dumps/WS250_dump
+        % sudo chmod g+w /mnt/data/datomic-dumps/WS250_dump
+        % bin/datomic -Xmx4g -Xms4g backup-db "datomic:free://localhost:4334/WS250" "file:/mnt/data/datomic-dumps/WS250_dump"
+
+### To restore the database
+
+If you wish to restore to a fresh data file, then remove the old 'data' directory (as pointed to by the transactor config file) and restart the transactor:
+
+Kill the transactor (use 'ps -eF | grep datomic.launcher' to find the PID of the transactor)
+
+Delete or Move away the directory holding the storage file: '/mnt/data/datomic-free-0.9.5130/data'
+
+Start the transactor again:
+
+        % cd /mnt/data/ datomic-free-0.9.5130
+        % export XMX=-Xmx4G
+        % sudo  bin/transactor -Xmx4G -Xms4G config/transactor.properties &
+
+The transactor must be running.
+
+        % bin/datomic -Xmx4g -Xms4g restore-db "file:/mnt/data/datomic-dumps/database_name_dump" "datomic:free://localhost:4334/name_of_database"
+
+Restore can be used to rename a database.
+
+You cannot restore a single database to two different URIs (two names) within the same storage. i.e. you cannot make a copy of a database with a different name in the same storage file.
+
+You must kill and restart peers (repls) and transactors after a restore. 
+
+Time ~ 5 mins reading geneace into an existing storage file
+
 
