@@ -15,7 +15,13 @@ On the development server you can run the following command to get the latest re
 
 Then secure copy the file onto the machine you are working on
 
-TODO: Is it possible to make suitable dumps using tace?
+Alternatively, dump out the ACE data using tace:
+
+% mkdir -p /nfs/panda/ensemblgenomes/wormbase/tmp/WS250_dump
+% tace /nfs/panda/ensemblgenomes/wormbase/DATABASES/current_DB/
+> Dump -T /nfs/panda/ensemblgenomes/wormbase/tmp/WS250_dump			 # NB it doesn't work if there is a '/' at the end of the path
+> quit
+
 
 ## Environment
 
