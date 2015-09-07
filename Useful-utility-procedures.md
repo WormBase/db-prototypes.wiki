@@ -60,3 +60,8 @@ Using lein repl:
         # You must kill and restart peers (repls) and transactors after a restore. 
         # Time ~ 5 mins reading geneace into an existing storage file
 
+## Delete a database
+
+If there is only the one database in a storage file, then simply
+  kill off the transactor process, repls etc and delete the storage data file.
+Then restart the transactor.
