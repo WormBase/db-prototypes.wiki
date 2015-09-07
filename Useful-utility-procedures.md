@@ -116,3 +116,19 @@ The transactor Must be running for you to do most database operations.
         % setenv XMX '-Xmx4G'
         % bin/transactor -Xmx4G -Xms4G config/samples/free-transactor-template.properties &
 
+## Dump out ACE class data from a datomic database
+
+This will dump out specified class to a named file.
+
+        % cd ~/datomic/db/pseudoace
+        % /mnt/data/bin/lein/repl
+          (require '[datomic.api :as d])
+          (use 'pseudoace.utils)	 
+          (use 'wb.acedump)				;; use the 'pseudoace/src/clj/wb/acedump.clj' package
+          (def uri "datomic:free://localhost:4334/geneace")
+          (def con (d/connect uri))
+          (with-outfile "file-to-send-stuff.txt"	;; file to redirect STDOUT to
+            (println "")				;; ACE files should start with a blank line for easy file concatenation
+            (dump-class (d/db con) "Gene")		;; dump out the class 'Gene' to STDOUT
+            (dump-class (d/db con) "Variation"))	;; and dump class "Variation" to STDOUT
+
