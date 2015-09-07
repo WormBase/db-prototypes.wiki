@@ -18,13 +18,18 @@ Check out:
 
 Then:
 
-          cd pseudoace
-          lein deps             # Fetch dependencies
-          lein cljsbuild once   # Build JS for TrACeView and Colonnade
-          lein repl             # Will download dependencies the start an interactive clojure session.
+          ;; start a screen or tmux session for the server to run in
+          % screen -S repl_server -h 10000
+          % cd pseudoace
+          ;; need to set the name of the URI for the database
+          % export TRACE_DB="datomic:free://localhost:4334/WS250"
+          % /mnt/data/bin/lein deps             # Fetch dependencies
+          % /mnt/data/bin/lein cljsbuild once   # Build JS for TrACeView and Colonnade
+          % /mnt/data/bin/lein repl             # Will download dependencies then start an interactive clojure session.
 
 At the clojure prompt:
 
+         ;; leave this running in the screen or tmux session
          (use 'web.core)
 
 
