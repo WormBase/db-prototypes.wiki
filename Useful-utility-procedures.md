@@ -81,11 +81,12 @@ The data storage file will not get any smaller, but space within it is available
 ##  Move a database to another machine
 
         # Dump the database to a directory structure (See above).
-        # Transfer the dump directory structure to the target machine.
+        # Transfer the dump directory structure to the target machine (e.g. the 'acedb' machine).
         # On the target machine:
         % scp -r gwilliams@db.wormbase.org:/mnt/data/datomic-dumps/database_name_dump $wormbase/tmp/database_name_dump
         # time: 5 hours for geneace (5.7Gb) - may be faster to make a tarball and transfer that
-        # Restore the dumped database.
+
+        # Restore the dumped database (see above).
         # Transactor must be running on the 'acedb' machine.
         % bin/datomic -Xmx4g -Xms4g restore-db "file:/nfs/panda/ensemblgenomes/wormbase/tmp/database_name_dump" "datomic:free://localhost:4334/name_of_database"
         # Time: 15 mins for geneace
