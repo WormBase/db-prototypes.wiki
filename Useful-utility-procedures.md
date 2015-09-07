@@ -132,3 +132,18 @@ This will dump out specified class to a named file.
             (dump-class (d/db con) "Gene")		;; dump out the class 'Gene' to STDOUT
             (dump-class (d/db con) "Variation"))	;; and dump class "Variation" to STDOUT
 
+
+# Error messages
+
+If the transactor is not running, you will see a message like this in repl:
+
+        ConnectException Connection refused  java.net.PlainSocketImpl.socketConnect (PlainSocketImpl.java:-2)
+
+If you start 'lein repl' and are not in the db/pseudoace directory of the github repository, you will see a message like this:
+
+        nREPL server started on port 45166 on host 127.0.0.1 - nrepl://127.0.0.1:45166
+        Exception in thread "nREPL-worker-0" java.lang.NoSuchMethodError: clojure.tools.nrepl.StdOutBuffer.length()I
+                at clojure.tools.nrepl.middleware.session$session_out$fn__7630.doInvoke(session.clj:43)
+                at clojure.lang.RestFn.invoke(RestFn.java:460)
+                at clojure.tools.nrepl.middleware.session.proxy$java.io.Writer$ff19274a.write(Unknown Source)
+        [continues on for another 5 screens of text]
