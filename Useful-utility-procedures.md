@@ -65,3 +65,14 @@ Using lein repl:
 If there is only the one database in a storage file, then simply
   kill off the transactor process, repls etc and delete the storage data file.
 Then restart the transactor.
+
+### To delete a specific database amongst many in the storage file
+
+If you have several databases in one storage file and wish to delete one of them, do this.
+The data storage file will not get any smaller, but space within it is available for re-use.
+
+        % cd datomic-free-0.9.5206/
+        % bin/repl
+        (require '[datomic.api :as d])
+        (def uri "datomic:free://localhost:4334/name-of-database")
+        (d/delete-database uri)
