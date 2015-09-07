@@ -14,6 +14,7 @@ Using a Groovy shell:
 
 
 Using lein repl:
+
         % bin/repl
         (require '[datomic.api :as d])
         (d/get-database-names "datomic:free://localhost:4334/*")
