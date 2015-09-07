@@ -204,7 +204,7 @@ Any garbage older than the specified time will be collected, so give a recent ti
 
         (datomic.api/gc-storage con #inst "2015-08-27T16:00")
 
-Running gc-storage occasionally during the log-replay phase helps keep storage requirements down somewhat, but they'll still climb to be substantially higher than reimporting the finished database into clean storage.  Note that gc-storage may take several hours -- watch the logs for :kv-cluster/delete events to see how things are going - seeing lines these in the log file simply indicates that garbage collection is proceeding as expected.
+Running gc-storage occasionally during the log-replay phase helps keep storage requirements down somewhat, but they'll still climb to be substantially higher than reimporting the finished database into clean storage.  Note that gc-storage may take several hours -- watch the logs for :kv-cluster/delete events to see how things are going - seeing these lines in the log file simply indicates that garbage collection is proceeding as expected.
 
 It's definitely worth running gc-storage before excising the scaffolding IDs, and (if you're not doing a full dump and restore) afterwards as well.
 
