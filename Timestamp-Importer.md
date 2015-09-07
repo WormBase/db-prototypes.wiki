@@ -260,11 +260,13 @@ Delete or Move away the directory holding the storage file: '/mnt/data/datomic-f
 
 Start the transactor again:
 
+        ;; start a screen or tmux session for the transactor to run in
+        % screen -S transactor -h 10000	
         % cd /mnt/data/ datomic-free-0.9.5130
         % export XMX=-Xmx4G
         % sudo  bin/transactor -Xmx4G -Xms4G config/transactor.properties &
 
-The transactor must be running.
+The transactor must now be running.
 
         % bin/datomic -Xmx4g -Xms4g restore-db "file:/mnt/data/datomic-dumps/database_name_dump" "datomic:free://localhost:4334/name_of_database"
 
