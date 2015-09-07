@@ -25,6 +25,7 @@ Documentation on the "pseudoace" system for ACeDB-like data in Datomic.
 - [[Tree viewer and editor]]
 - [[Colonnade]] (query system)
 - [[Curation forms]] (Name server replacement, etc.)
+- [[Useful utility procedures]]
 
 ## Future plans etc.
 
