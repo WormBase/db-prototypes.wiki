@@ -40,3 +40,23 @@ Using lein repl:
           backup will substantially reduce backup times. This approach is
           strongly recommended, especially for large databases.
 
+## Restore a database from a dump
+
+        # If you wish to restore to a fresh data file, then remove the old
+          'data' directory (as pointed to by the transactor config file) and
+          restart the transactor:
+        #   Kill the transactor (use 'ps -eF | grep datomic.launcher' to find the PID of the transactor)
+        #   Delete or Move away the directory holding the storage file: '/mnt/data/datomic-free-0.9.5130/data'
+        #   Start the transactor again:
+        %   cd /mnt/data/ datomic-free-0.9.5130
+        %   export XMX=-Xmx4G
+        %   sudo  bin/transactor -Xmx4G -Xms4G config/transactor.properties &
+        # The transactor must be running.
+        % bin/datomic -Xmx4g -Xms4g restore-db "file:/mnt/data/datomic-dumps/database_name_dump" "datomic:free://localhost:4334/name_of_database"
+        # Restore can be used to rename a database.
+        # You cannot restore a single database to two different URIs (two
+          names) within the same storage. i.e. you cannot make a copy of a
+          database with a different name in the same storage file.
+        # You must kill and restart peers (repls) and transactors after a restore. 
+        # Time ~ 5 mins reading geneace into an existing storage file
+
