@@ -9,7 +9,7 @@ The pseudoace package contains a web server which implements a number of potenti
 
 Requirements are:
 
-- java 7 or later
+- java 7 SDK or later
 - [Leiningen](http://leiningen.org/)
 
 Check out:
