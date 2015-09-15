@@ -31,7 +31,23 @@ The front-end side of this could benefit from a general cleanup -- wasn't really
 
 # Curation forms
 
+- Forms for Features and Variations
+
+- More scripts.
+
+- In .ace patching interface, need to support temporary names for __ALLOCATE__d objects (TD working on this).
+
+- Better search interface!
+
 # Web API code
+
+- Currently mostly only gene stuff -- extend to other classes!
+
+- Possibly worth giving a bit more thinking about how the References widget works.  I think we should be running most/all of this on top of Datomic rather than delegating to Xapian.
+
+- For widgets with many large fields, it may be worth populating fields concurrently.
+
+- Alternatively, possibly switch to using field-granuarity rather than widget-granularity HTTP requests (would buy concurrency "for free").
 
 # General stuff
 
