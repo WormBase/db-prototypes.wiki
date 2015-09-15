@@ -25,4 +25,6 @@ The front-end side of this could benefit from a general cleanup -- wasn't really
 
 # General stuff
 
-- It may be better to move 
+- Would be good to have a little admin interface for managing user data!
+
+- It may be better to move user information into its own DB.  Makes rebuilding the main DB easier, and avoids the possibility of people using the curation forms to transact new user data.  This should be a very straightforward change.  Only issue is it will be necessary to store WBPerson IDs for curators, rather than links to the relevant Person entity
