@@ -147,3 +147,22 @@ If you start 'lein repl' and are not in the db/pseudoace directory of the github
                 at clojure.lang.RestFn.invoke(RestFn.java:460)
                 at clojure.tools.nrepl.middleware.session.proxy$java.io.Writer$ff19274a.write(Unknown Source)
         [continues on for another 5 screens of text]
+
+# Dumping the user database
+
+Dump all "user" entities in a form that can be easily transacted into another database.
+
+         (use 'pseudoace.utils)
+         (->> (q '[:find [?u ...] 
+                   :where [?u :user/name _]] 
+                  ddb) 
+               (map (fn [u] 
+                      (as-> (entity ddb u) $ 
+                            (touch $) 
+                            (into {} $) 
+                            (assoc $ :db/id (d/tempid :db.part/user)) 
+                            (vassoc $ :user/wbperson 
+                                    (if-let [p (:user/wbperson $)] 
+                                        [:person/id (:person/id p)]))))) 
+               (pr-str) 
+               (spit "user-data.edn"))
