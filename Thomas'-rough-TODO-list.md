@@ -3,6 +3,16 @@
 
 # Importer
 
+The acedb <--> Datomic mapping is essentially complete and seems to be standing up to general use.  There are a few things that are worth keeping an eye on once people start curating data, principally relating to AceDB model lines with multiple "variables", e.g.:
+
+                  DB_info Database ?Database ^database ?Database_field ^field UNIQUE ?Text ^accession
+
+- In AceDB, it's not possible to specify a later variable if an earlier one is missing, e.g. can't specify and accession without a field.  Datomic can't express this kind of constraint, and currently it's possible to create data which can't sensibly be re-exported to AceDB.  Could add constraints in the curation tool if this became an issue.
+
+- Likewise, there's no way to represent UNIQUE constraints on some, but not, variables.  Again, could be enforced in the curation tool if it became a problem
+
+### Other importer stuff.
+
 - Possible: Support the REPEAT tag.  Only used from ?Grid and ?Position_matrix.  I've ignored this and written an import-custom method for ?Position_matrix instead.  Could do the same for ?Grid, but I'm not sure how important that class really is.  Some temptation just to drop it...
 
 - Possible: better integration of the ?Feature_data and ?Homol_data importers (see locatable-import.clj).  Is this really helpful, or should some/all of this data be moved outside of the core database (bigBeds or similar)?
