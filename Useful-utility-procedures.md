@@ -173,3 +173,7 @@ Dump all "user" entities in a form that can be easily transacted into another da
                                         [:person/id (:person/id p)]))))) 
                (pr-str) 
                (spit "user-data.edn"))
+
+To read this .edn file into the target database:
+
+    (read "user-data.edn")
