@@ -180,4 +180,5 @@ To read this .edn file into the target database:
       (require '[datomic.api :as d])
       (def uri "datomic:free://localhost:4334/name-of-database")
       (def con (d/connect uri))
-      (read "user-data.edn")
+      (def users-data (read-string (slurp "user-data.edn")))
+      @(d/transact con users-data)
