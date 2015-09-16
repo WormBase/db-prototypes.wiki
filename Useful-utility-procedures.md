@@ -176,4 +176,8 @@ Dump all "user" entities in a form that can be easily transacted into another da
 
 To read this .edn file into the target database:
 
-    (read "user-data.edn")
+    % /mnt/data/bin/lein/repl
+      (require '[datomic.api :as d])
+      (def uri "datomic:free://localhost:4334/name-of-database")
+      (def con (d/connect uri))
+      (read "user-data.edn")
