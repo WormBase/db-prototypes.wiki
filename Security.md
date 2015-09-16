@@ -29,11 +29,15 @@ Users are identified by entities in the main database (would be reasonably strai
 
 The `:user/wbperson` attribute is currently also treated as a "this user has curation rights".
 
+See also [[User account management]].
+
 ## Roles (TBD???)
 
 Friend supports roles.  These could be stored in the database in the same was they were for namedb, but currently aren't used in the main curation system.
 
 ## Creating certificates
+
+See [[User account management]].
 
 ## TODO: Running on privileged ports.
 
