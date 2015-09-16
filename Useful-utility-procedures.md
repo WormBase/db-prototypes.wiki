@@ -152,7 +152,12 @@ If you start 'lein repl' and are not in the db/pseudoace directory of the github
 
 Dump all "user" entities in a form that can be easily transacted into another database.
 
+         (require '[datomic.api :as d :refer (q db touch entity)])
          (use 'pseudoace.utils)
+
+         (def con ...)
+         (def ddb (db con))
+
          (->> (q '[:find [?u ...] 
                    :where [?u :user/name _]] 
                   ddb) 
@@ -160,8 +165,10 @@ Dump all "user" entities in a form that can be easily transacted into another da
                       (as-> (entity ddb u) $ 
                             (touch $) 
                             (into {} $) 
-                            (assoc $ :db/id (d/tempid :db.part/user)) 
-                            (vassoc $ :user/wbperson 
+                            (vassoc $ 
+                                 :db/id 
+                                    (d/tempid :db.part/user)) 
+                                 :user/wbperson 
                                     (if-let [p (:user/wbperson $)] 
                                         [:person/id (:person/id p)]))))) 
                (pr-str) 
