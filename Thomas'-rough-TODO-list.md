@@ -11,6 +11,8 @@ The acedb <--> Datomic mapping is essentially complete and seems to be standing 
 
 - Likewise, there's no way to represent UNIQUE constraints on some, but not, variables.  Again, could be enforced in the curation tool if it became a problem
 
+- Per @Paul-Davis, it would be useful to have an *optional* mode where warnings are given for tag-without-value situations (which currently get silently ignored).
+
 ### Other importer stuff.
 
 - Possible: Support the REPEAT tag.  Only used from ?Grid and ?Position_matrix.  I've ignored this and written an import-custom method for ?Position_matrix instead.  Could do the same for ?Grid, but I'm not sure how important that class really is.  Some temptation just to drop it...
@@ -54,3 +56,5 @@ The front-end side of this could benefit from a general cleanup -- wasn't really
 - Would be good to have a little admin interface for managing user data!
 
 - It may be better to move user information into its own DB.  Makes rebuilding the main DB easier, and avoids the possibility of people using the curation forms to transact new user data.  This should be a very straightforward change.  Only issue is it will be necessary to store WBPerson IDs for curators, rather than links to the relevant Person entity
+
+- Long term: "sandbox" mode allowing transaction data to be previewed/edited further before committing.  Potentially possible using `datomic.api/with` to produce DBs that preview the transaction data (but some bookkeeping needed to make this work well with editing tools).
