@@ -155,7 +155,8 @@ Dump all "user" entities in a form that can be easily transacted into another da
          (require '[datomic.api :as d :refer (q db touch entity)])
          (use 'pseudoace.utils)
 
-         (def con ...)
+         (def uri "datomic:free://localhost:4334/name-of-database")
+         (def con (d/connect uri))
          (def ddb (db con))
 
          (->> (q '[:find [?u ...] 
