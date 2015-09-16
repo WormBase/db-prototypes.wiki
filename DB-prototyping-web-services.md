@@ -60,6 +60,7 @@ Then:
         @(d/transact con (butlast curation-fns))
 
 ## User accounts
+## This is now obsolete - see the User Account Management page
 
 User accounts are needed to access Colonnade and the editor functionality of TrACeView.  To add a new account:
 
