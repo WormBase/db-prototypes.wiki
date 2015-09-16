@@ -45,7 +45,9 @@ Then:
        TRACE_DB                     URI of a Datomic database
        TRACE_REQUIRE_LOGIN          Require authentication for all pages.
        TRACE_ACCEPT_REST_QUERY      Provide an /api/query end-point compatible with the standard Datomic REST adapter.
-       TRANCE_ENABLE_CURATION_FORMS Enable "name-server" style curation forms.
+       TRACE_ENABLE_CURATION_FORMS  Enable "name-server" style curation forms.
+
+If you intend to have two or more databases being served by different peers (e.g. colonnade for both geneace and WS250 databases) then set different TRACE_PORT and TRACE_SSL_PORT numbers. TRACE_ENABLE_CURATION_FORMS should only be needed for the geneace database as it doesn't make sense to have the curation form running on the full database.
 
 ## Extra bits of schema for supporting prototype curation tools.
 ## This should already have been run, so should probably be removed from this page
