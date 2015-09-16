@@ -47,7 +47,13 @@ Then:
        TRACE_ACCEPT_REST_QUERY      Provide an /api/query end-point compatible with the standard Datomic REST adapter.
        TRACE_ENABLE_CURATION_FORMS  Enable "name-server" style curation forms.
 
-If you intend to have two or more databases being served by different peers (e.g. colonnade for both geneace and WS250 databases) then set different TRACE_PORT and TRACE_SSL_PORT numbers. TRACE_ENABLE_CURATION_FORMS should only be needed for the geneace database as it doesn't make sense to have the curation form running on the full database.
+If you intend to have two or more databases being served by different peers (e.g. colonnade for both geneace and WS250 databases) then set a different TRACE_PORT and TRACE_SSL_PORT number for each database.  TRACE_ENABLE_CURATION_FORMS should only be set to '1' (it is a Boolean) for the geneace database as it doesn't make sense to have the curation form running on the full database. 
+
+For curation.wormbase.org we use:
+
+       TRACE_PORT=8130
+       TRACE_SSL_PORT=8131
+
 
 ## Extra bits of schema for supporting prototype curation tools.
 ## This should already have been run, so should probably be removed from this page
