@@ -20,6 +20,7 @@ Documentation on the "pseudoace" system for ACeDB-like data in Datomic.
 - [[Running the importer|Timestamp Importer]]
 - [[Post import fixups]]
 - [[Running the web services|DB prototyping web services]]
+- [[User account management]]
 - [[Augmented model file]]
 
 - [[Tree viewer and editor]]
