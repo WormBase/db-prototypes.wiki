@@ -2,10 +2,10 @@ This stuff may change considerably depending on decisions made about how to run 
 
 ## Creating a new user
 
-        @(d/transact con {:db/id #db/id[:db.part/user]
-                          :user/name "fredbloggs"
-                          :user/email "fred.bloggs@wormbase.org"       ; Used for logon.
-                          :user/wbperson [:person/id "WBPerson12345"]})  ; If absent, can't edit database
+        @(d/transact con [{:db/id #db/id[:db.part/user]
+                           :user/name "fredbloggs"
+                           :user/email "fred.bloggs@wormbase.org"          ; Used for logon.
+                           :user/wbperson [:person/id "WBPerson12345"]}])  ; If absent, can't edit database
 
 ## Changing details
 
