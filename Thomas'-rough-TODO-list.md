@@ -32,6 +32,8 @@ The acedb <--> Datomic mapping is essentially complete and seems to be standing 
 
 - Possible: better integration of the ?Feature_data and ?Homol_data importers (see locatable-import.clj).  Is this really helpful, or should some/all of this data be moved outside of the core database (bigBeds or similar)?
 
+- Improve use of [[Importer TempIDs]] with an eye to reducing the amount of index-thrashing which occurs during the log-playback phase of full-db imports.  In particular, probably avoid using SQUUIDs.
+
 # Tree-viewer
 
 The front-end side of this could benefit from a general cleanup -- wasn't really sure where this was going when I started!
@@ -50,7 +52,7 @@ The front-end side of this could benefit from a general cleanup -- wasn't really
 
 - More scripts.
 
-- In .ace patching interface, need to support temporary names for __ALLOCATE__d objects (TD working on this).
+- In .ace patching interface, need to support temporary names for __ALLOCATE__d objects (TD done, see [[Curation Forms]]).
 
 - Better search interface!
 
