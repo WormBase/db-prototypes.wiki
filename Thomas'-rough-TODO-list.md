@@ -1,5 +1,18 @@
 # Dead code
 
+       src/clj/mongoweb*               ; prototype web widgets using mongodb
+       src/clj/pseudoace
+                import.clj         ;; NEARLY dead.  "importer" function still used for now
+                feature_schema.clj ;; First attempt at a feature schema, use locatable-schema instead
+                feature_loader.clj ;; Use locatable-import instead
+                import_mongo.clj   ;; Prototype mongodb importer
+                smallace_metadata.clj   ;; "Hand-written" metadata for smallace.  Dead.
+                server.clj         ;; saceserver emulator, could be revived but needs work
+       src/clj/web/
+                widgets.clj        ;; Old pure-Clojure web widgets, use "rest" package instead.
+                orthologs.clj      ;; Old stand-alone ortholog-query tool (just a demo really)
+
+At some point, it might be worth stripping this out.  If so, it's probably also worth looking at and re-organizing the top level web-code routing in `web.core`.
 
 # Importer
 
