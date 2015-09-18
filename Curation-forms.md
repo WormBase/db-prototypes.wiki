@@ -1,3 +1,31 @@
 These are built into the main web application, but only accessible when `TRACE_ENABLE_CURATION_FORMS` is set.
 
-Test instance http://db.wormbase.org:8220/curate/gene/new
+Test instance https://curation.wormbase.org:8131/curate/gene/new
+
+## Patching
+
+https://curation.wormbase.org:8131/curate/patch
+
+It's possible to patch the database using either .ace files or EDN-formatted Datomic transaction data.  
+
+### Patching with .ace format
+
+Pretty much any ace file should work, including those containing -D and -R lines.
+
+Ace files containing timestamps are supported, but the timestamps will be ignored when using this interface.  If you need to patch-with-timestamps, will need to use a REPL and the `pseudoace.ts-import` namespace (but NB it's not possible to insert facts "in the past" into a running Datomic database).
+
+As an extension, it's possible to use `__ALLOCATE__` (or any string beginning "__ALLOCATE__") instead of an object name.  If the database knows how to generate IDs for that class of object (currently supported for Gene, Variation, and Feature), this will be replaced with a newly minted identifier.
+
+A string consisting of "__ALLOCATE__" followed by some additional characters is a *temporary object tag*.  When used as an object name, it will be replaced with a newly-generated ID.  However, it can also be used elsewhere in .ace file data, allowing creation of graphs of interlinked objects, e.g.:
+
+        Gene: __ALLOCATE__Gene1
+        Public_name "test-gene"
+        Allele __ALLOCATE__Var1 Remark "Something remarkable"
+
+        Variation: __ALLOCATE__Var1
+        Gene __ALLOCATE__Gene1 Silent "This is a silent change..."
+
+(Note that the gene-variation link is interesting because it has *different* hashes on each end of the link.  The above example correctly stores #Evidence on the gene end and #Molecular_change data on the variation end).
+
+### Patching with .edn format
+
