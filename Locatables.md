@@ -61,7 +61,12 @@ Note that a locatable has exactly one location (like an ACeDB S_child).  It also
 
 ### Binning
 
-TBD
+As with most non-geospatial databases, Datomic doesn't have a natural way to do interval queries (i.e. "give me the genes between 1Mb and 2Mb along CHROMOSOME_I").  To support this kind of query, every locatable attached to a Sequence object has a :locatable/murmur-bin attribute.  This consists of:
+
+- A sequence location bin, calculated as in the BAM or Tabix specifications ORed with
+- The [Murmur3](https://en.wikipedia.org/wiki/MurmurHash) hash code of the parent sequence's name (shifted left 20 bits).
+
+See also, the `wb.binning` namespace.
 
 ### Lightweight features
 
