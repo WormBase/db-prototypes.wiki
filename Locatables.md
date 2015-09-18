@@ -24,9 +24,22 @@
           "Feature score, as used in ?Feature_data."]
        [note :string :many
           "Human-readable note associated with a lightweight feature."]
-       ;; doesn't appear to be used...
-       ;; [embl-qualifier :string :many   
-       ;;   "Additional to those from :locatable/method.  Should include the '/'."]
+
+
+       ;;
+       ;; Binning system
+       ;;
+
+       [murmur-bin :long :indexed
+          "Bottom 20 bits contain a UCSC/BAM-style bin number.  High bits contain a Murmur3 hash code
+           for the parent sequence.  Only used for locatables attached to a parent with a :sequence/id."]
+
+       ;;
+       ;; Assembly support
+       ;;
+
+       [assembly-parent :ref
+          "The parent sequence in a genome assembly."]
        ))
 
 
