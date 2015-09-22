@@ -181,6 +181,7 @@ This assumes that the acefiles are gzipped, which saves lots of space and certai
 
 Sort in timestamp order because datomic needs this. This bit is currently done from the shell.  Some segments are large and take a while to sort -- it may be possible to improve this by throwing RAM at the problem...
 
+     mkdir -p sort-temp;
      for i in `ls *.edn.gz`; do 
          bn=`basename $i .edn.gz`; 
          echo $bn; 
