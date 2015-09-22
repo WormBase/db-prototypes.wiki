@@ -14,17 +14,18 @@ On the development server you can run the following command to get the latest re
      tar -zcvf acedb-WS25-2015-09-04.tar.gz /usr/local/wormbase/tmp/staging/<release>/acedmp
 
 Once on the computer the data will be loaded from unzip the folder and then zip the individual ace file
+      tar xvfz acedb-WS250-2015-09-04.tar.gz  #to extract the directory
+      
+      for file in $(ls *.ace); do gzip "$file"; done # to zip each file in the directory individually
+
+Here is a script that I used to zip the files and rename them according to how the import script requires them.
 
       a=1
       for i in *.ace.gz; do
              new=$(printf "dump_2015-02-19_A.%d.ace.gz" "$a") #04 pad to length of 4
              mv -- "$i" "$new"
              let a=a+1
-      done
-
-Here is a script that I used to zip the files and rename them according to how the import script requires them. 
-
-      
+      done    
 
 Then secure copy the file onto the machine you are working on
 
