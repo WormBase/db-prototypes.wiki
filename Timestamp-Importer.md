@@ -158,12 +158,12 @@ This assumes that the acefiles are gzipped, which saves lots of space and certai
      ;; define an alias for the importer
      (def imp (importer con))                     ;; Helper object, holds a cache of schema data.
      ;; define the directory that holds the EDN files
-     (def log-dir (file "/work/import1-logs/"))   ;; Must be an empty directory
+     (def log-dir (file "/datastore/datomic/tmp/datomic/import-logs-WS250/"))   ;; Must be an empty directory
      ;; specify the number of the ACE files +1 for the import loop.
      ;; 'doseq' is an imperative loop that does what you tell it
      (doseq [fid (range 1 2500)    ;; highest dump-file number + 1.
              ;; specify the name and extension of the ACE file
-             :let [f (str "/Users/tdown/Projects/wormbase247-dump/dump_2015-02-19_A." fid ".ace.gz")]]
+             :let [f (str "/datastore/datomic/tmp/acedata/WS250/acedbdump_2015-02-19_A." fid ".ace.gz")]]
         ;; print the status
         (println "Doing" f)
         ;; pipeline to read in ACE file, unzip, parse it,
