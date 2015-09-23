@@ -177,7 +177,7 @@ This assumes that the acefiles are gzipped, which saves lots of space and certai
           ;; this is the importer for the objects as they come through the pipeline
           (split-logs-to-dir imp blk log-dir)))
 
-## Sorting log segments
+## Sorting log segments (10h 40 min)
 
 Sort in timestamp order because datomic needs this. This bit is currently done from the shell.  Some segments are large and take a while to sort -- it may be possible to improve this by throwing RAM at the problem...
 
