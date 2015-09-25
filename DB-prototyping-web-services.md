@@ -33,7 +33,7 @@ Then:
 
 ## Environment variables
 
-       TRACE_PORT                   Port to bind (default 8210)
+       TRACE_PORT                   Port to bind (default 8120)
        TRACE_SSL_PORT               Port on which to run an HTTPS service (optional)
        TRACE_SSL_KEYSTORE           Path of a .jks file containing certificates
        TRACE_SSL_PASSWORD           Password to use when accessing the keystore
