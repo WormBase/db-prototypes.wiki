@@ -260,10 +260,9 @@ Shut down all unused repls and groovey shells using up memory otherwise you will
 
 Make the dump directory and set it to be group writeable, then dump into it:
 
-        % sudo mkdir /mnt/data/datomic-dumps/WS250_dump
-        % sudo chgrp opsworks /mnt/data/datomic-dumps/WS250_dump
-        % sudo chmod g+w /mnt/data/datomic-dumps/WS250_dump
-        % bin/datomic -Xmx4g -Xms4g backup-db "datomic:free://localhost:4334/WS250" "file:/mnt/data/datomic-dumps/WS250_dump"
+        % sudo mkdir -p /datastore/datomic/dumps/WS250_dump
+        % sudo chmod g+w /datastore/datomic/dumps/WS250_dump
+        % bin/datomic -Xmx4g -Xms4g backup-db "datomic:free://localhost:4334/WS250" "file:/datastore/datomic/dumps/WS250_dump"
 
 ### To restore the database
 
@@ -283,7 +282,7 @@ Start the transactor again:
 
 The transactor must now be running.
 
-        % bin/datomic -Xmx4g -Xms4g restore-db "file:/mnt/data/datomic-dumps/database_name_dump" "datomic:free://localhost:4334/name_of_database"
+        % bin/datomic -Xmx4g -Xms4g restore-db "file:datastore/datomic/backups/database_name_dump" "datomic:free://localhost:4334/name_of_database"
 
 Restore can be used to rename a database.
 
