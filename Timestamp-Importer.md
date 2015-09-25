@@ -188,7 +188,7 @@ Sort in timestamp order because datomic needs this. This bit is currently done f
          gzip -dc $bn.edn.gz | sort -T sort-temp -k1,1 -s | gzip -c >$bn.edn.sort.gz; 
      done
      
-## Playing logs back into Datomic
+## Playing logs back into Datomic (approximately 36 hours and requires at least 120GB of disk space)
 
      ;; make fles with this ending and sort them by name.
      (def log-files (->> (.listFiles log-dir)
