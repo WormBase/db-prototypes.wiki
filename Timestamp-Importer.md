@@ -252,7 +252,7 @@ Finally, the DB storage will be quite big at this point.  You can save much spac
 Basically: backup-db, kill the transactor, delete the "data" directory, restart the transactor, then run restore-db.
 
 
-### To backup a database
+### To backup a database (approximately 1.5 hours)
 
 The transactor must be running.
 
