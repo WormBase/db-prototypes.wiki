@@ -58,7 +58,7 @@ Currently, there aren't any command-line driver scripts (although they would be 
       ;; make the datomic schema from the acedb annotated models
       (def schema (models->schema models))
 
-## Creating the DB and loading them schema
+## Creating the DB and loading the schema
 
 It's fine to use an in-memory database (datomic:mem://...) for testing purposes so long as you're not planning to load the whole database.
 
