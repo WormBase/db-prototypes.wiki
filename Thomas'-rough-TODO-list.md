@@ -66,6 +66,40 @@ The front-end side of this could benefit from a general cleanup -- wasn't really
 
 - Alternatively, possibly switch to using field-granuarity rather than widget-granularity HTTP requests (would buy concurrency "for free").
 
+# Nameserver interface - reading in ACE data
+
+Just checking through the REST server access points - they all appear to work except the Nameserver interface
+
+   Nameserver interface
+   http://db.wormbase.org:8240/curate/gene/new
+
+The 'Patch DB' option to load in ACE data :
+
+   Gene : WBGene00003020
+   Remark "This is a test remark"
+
+gives:
+
+      java.util.concurrent.ExecutionException
+      java.lang.IllegalArgumentException: :db.error/wrong-type-for-attribute Value [:gene/id "WBGene00003020"] :gene/remark This is a test remark is not a valid :uuid for attribute :importer/temp
+
+but the old 'curation.wormbase.org:8130/curate/gene/new' version with the same ACE data works with no errors.
+
+Gary wonders if this is the result of a change introduced in the code when Thomas sorting out the XREFS just before he left, resulting in a difference between the server Gary set up and the one that had been running for a few weeks on the 'curation' machine?
+
+
+
+
+# Nameserver reading ACE in with the old code running on the 'curation.wormbase.org' machine
+
+Testing reading ACE data on curation.wormbase.org:8130 worked, but the Remark data looks a little weird (It has 
+
+    importer/temp "[:gene/id \"WBGene00003020\"] :gene/remark This is a test remark", :gene.remark/text "This is a test remark"}
+
+when you see it in colonnade, compared to normal (pre-existing) Remark text data which looks like:
+
+    {:db/id 936783913206741, :gene.remark/text "[120315 mt3 pad] This gene was previously the uncloned version of lin-38"}
+
 # General stuff
 
 - Would be good to have a little admin interface for managing user data!
