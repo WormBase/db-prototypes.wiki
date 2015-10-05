@@ -56,7 +56,6 @@ For curation.wormbase.org we use:
 
 
 ## Extra bits of schema for supporting prototype curation tools.
-## This should already have been run, so should probably be removed from this page
 
         (use 'web.users)
         (use 'wb.curation-schema)
@@ -68,11 +67,6 @@ For curation.wormbase.org we use:
         @(d/transact con (butlast curation-fns))
 
 ## User accounts
-## This is now obsolete - see [[User Account Management]]
+see [[User Account Management]]
 
-User accounts are needed to access Colonnade and the editor functionality of TrACeView.  To add a new account:
-
-
-        @(d/transact con (adduser "thomas" "super-seekrit-passwd"))
-
-...where `con` is a connection to the database (will be defined if you've previously done a `(use 'web.core)`
+User accounts are needed to access Colonnade and the editor functionality of TrACeView.
