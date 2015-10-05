@@ -94,7 +94,7 @@ Gary wonders if this is the result of a change introduced in the code when Thoma
 
 Testing reading ACE data on curation.wormbase.org:8130 worked, but the Remark data looks a little weird (It has 
 
-    importer/temp "[:gene/id \"WBGene00003020\"] :gene/remark This is a test remark", :gene.remark/text "This is a test remark"}
+    {:db/id 17592213098624, importer/temp "[:gene/id \"WBGene00003020\"] :gene/remark This is a test remark", :gene.remark/text "This is a test remark"}
 
 when you see it in colonnade, compared to normal (pre-existing) Remark text data which looks like:
 
