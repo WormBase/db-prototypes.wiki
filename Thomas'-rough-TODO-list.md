@@ -26,6 +26,16 @@ The acedb <--> Datomic mapping is essentially complete and seems to be standing 
 
 - Per @Paul-Davis, it would be useful to have an *optional* mode where warnings are given for tag-without-value situations (which currently get silently ignored).
 
+- the importer does deal with mal-formed ACE time-stamp dates well. The following EDN file is produced:
+
+   -rw-r--r-- 1 gwilliams opsworks        128 Oct 10 00:02 2009-10-29_17:20.edn.gz
+
+instead of the normal file format:
+
+   -rw-r--r-- 1 gwilliams opsworks     293139 Oct 10 00:19 2009-10-29.edn.gz
+
+
+
 ### Other importer stuff.
 
 - Possible: Support the REPEAT tag.  Only used from ?Grid and ?Position_matrix.  I've ignored this and written an import-custom method for ?Position_matrix instead.  Could do the same for ?Grid, but I'm not sure how important that class really is.  Some temptation just to drop it...
