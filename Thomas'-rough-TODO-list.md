@@ -30,9 +30,11 @@ The acedb <--> Datomic mapping is essentially complete and seems to be standing 
 
    -rw-r--r-- 1 gwilliams opsworks        128 Oct 10 00:02 2009-10-29_17:20.edn.gz
 
-instead of the normal file format:
+- instead of the normal file format:
 
    -rw-r--r-- 1 gwilliams opsworks     293139 Oct 10 00:19 2009-10-29.edn.gz
+
+- because the ACE timestamp is: "2009-10-29_17:20" with no "_tsuser" part at the end.
 
 
 
