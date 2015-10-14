@@ -40,7 +40,6 @@ To get information on what the ACeDB to Datomic import tool provides run the fol
     cd db/pseudoace;  
     lein run ace-to-datomic --help
 
-## Usage
 Pseudoace is tool for importing data from ACeDB into to Datomic database
 
 Usage: pseudoace [options] action
