@@ -40,6 +40,7 @@ To get information on what the ACeDB to Datomic import tool provides run the fol
     cd db/pseudoace;  
     lein run ace-to-datomic --help
 
+```
 Pseudoace is tool for importing data from ACeDB into to Datomic database
 
 Usage: pseudoace [options] action
@@ -60,6 +61,7 @@ Actions:
   sort-datomic-log                     Select if you would like to sort the log files generated from your ACeDB dump [log-dir]
   import-logs-back-into-datomic        Select if you would like to import the sorted logs back into datomic [log-dir, url]
   all-actions                          Select if you would like to perform all actions from acedb to datomic [all options required]
+```
 
 The paths should be full paths and the actions required options are listed within their corresponding square brackets. 
 
