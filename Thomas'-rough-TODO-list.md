@@ -112,6 +112,9 @@ when you see it in colonnade, compared to normal (pre-existing) Remark text data
 
     {:db/id 936783913206741, :gene.remark/text "[120315 mt3 pad] This gene was previously the uncloned version of lin-38"}
 
+# Is the ':db/txInstant' set to the current date
+When the acedb import is running, the sorted EDN files produced from the ACE files has a datestamp that is used to set ':db/txInstant' when reading in each line of data. Just a thought, but is the ':db/txInstant' ever set to the current date again when the data is all read in, so that new transactions will have the correct data?
+
 # General stuff
 
 - Would be good to have a little admin interface for managing user data!
