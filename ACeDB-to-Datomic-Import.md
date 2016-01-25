@@ -135,6 +135,8 @@ To clear-out all the import scaffolding IDs.  Note that while the transaction wi
 
 Finally, the DB storage will be quite big at this point.  You can save much space by doing a `datomic backup-db`, then a `datomic restore-db` into clean storage.
 
+Command  ./bin/datomic -Xmx4g -Xms4g backup-db "datomic:free://localhost:4334/WS251" "file:/datastore/datomic/dumps/WS251_dump_backup"
+
 Basically: backup-db, kill the transactor, delete the "data" directory, restart the transactor, then run restore-db.
 
 
