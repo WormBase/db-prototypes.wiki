@@ -57,7 +57,7 @@ Objects which are currently referenced via S_child tags will have a (at minimum)
      ;; etc.}
 
 
-Note that a locatable has exactly one location (like an ACeDB S_child).  It also has a contiguous span (like a single GFF record).  Any substructure must be represented separately.  For now, I propose that we leave the current structure of Gene/Transcript/CDS/etc. alone, and represent exon structures as the currently are, using the :transcript/source-exons attribute (see transcript/ZC247.3 for an example).  Per discussions about representing complex loci and outrons, we might want to change this a bit in the future, but I'd like to concentrate on one thing at a time!
+Note that a locatable has exactly one location (like an ACeDB S_child).  It also has a contiguous span (like a single GFF record).  Any substructure must be represented separately.  For now, I propose that we leave the current structure of Gene/Transcript/CDS/etc. alone, and represent exon structures as they currently are, using the :transcript/source-exons attribute (see transcript/ZC247.3 for an example).  Per discussions about representing complex loci and outrons, we might want to change this a bit in the future, but I'd like to concentrate on one thing at a time!
 
 ### Binning
 
