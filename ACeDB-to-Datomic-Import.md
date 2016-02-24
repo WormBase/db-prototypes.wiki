@@ -8,21 +8,28 @@ Once the dump is complete, I usually compress it with gzip (ace files are huge! 
 
 On the development server you can run the following command to get the latest release:
 
+```bash
      tar -zcvf acedb-WS25-2015-09-04.tar.gz /usr/local/wormbase/tmp/staging/<release>/acedmp
+```
 
-Once on the computer the data will be loaded from unzip the folder and then zip the individual ace file
+Once on the computer the data will be loaded from unzip the folder and then zip the individual ace file:
+
+```bash
       tar xvfz acedb-WS250-2015-09-04.tar.gz  #to extract the directory
       
       for file in $(ls *.ace); do gzip "$file"; done # to zip each file in the directory individually
+```
 
 Here is a script that I used to zip the files and rename them according to how the import script requires them.
 
+```bash
       a=1
       for i in *.ace.gz; do
              new=$(printf "dump_2015-02-19_A.%d.ace.gz" "$a") #04 pad to length of 4
              mv -- "$i" "$new"
              let a=a+1
       done    
+```
 
 Then secure copy the file onto the machine you are working on
 
@@ -37,8 +44,10 @@ Then secure copy the file onto the machine you are working on
 
 To get information on what the ACeDB to Datomic import tool provides run the following command
 
+```bash
     cd db/pseudoace;  
     lein run ace-to-datomic --help
+```
 
 ```
 Pseudoace is tool for importing data from ACeDB into to Datomic database
@@ -99,13 +108,17 @@ Do a quick query to test if the database has read in OK.
 
 If you are very low on space, like doing a full database import with only 50Gb disk space free, you might have to do garbage collection during playing the files into Datomic to save disk space.
 
-To do garbase collection, you give the following command using a second repl session connected to the first one. You can attach multiple repls to the same repl session with the command 'lein repl :connect' which connects to the port of the existing repl.
+To do garbage collection, you give the following command using a second repl session connected to the first one. You can attach multiple repls to the same repl session with the command 'lein repl :connect' which connects to the port of the existing repl.
 
 Any garbage older than the specified time will be collected, so give a recent time:
 
-        (datomic.api/gc-storage con #inst "2015-08-27T16:00")
+```clojure
+(datomic.api/gc-storage con #inst "2015-08-27T16:00")
+```
 
-Running gc-storage occasionally during the log-replay phase helps keep storage requirements down somewhat, but they'll still climb to be substantially higher than reimporting the finished database into clean storage.  Note that gc-storage may take several hours -- watch the logs for :kv-cluster/delete events to see how things are going - seeing these lines in the log file simply indicates that garbage collection is proceeding as expected.
+Running gc-storage occasionally during the log-replay phase helps keep storage requirements down somewhat, but they'll still climb to be substantially higher than reimporting the finished database into clean storage.  
+
+Note that gc-storage may take several hours -- watch the logs for `:kv-cluster/delete` events to see how things are going - seeing these lines in the log file simply indicates that garbage collection is proceeding as expected.
 
 It's definitely worth running gc-storage before excising the scaffolding IDs, and (if you're not doing a full dump and restore) afterwards as well.
 
@@ -118,16 +131,19 @@ Once all the log segments are replayed, your DB is ready to test.
 Once all the log segments are replayed, your DB is ready to test. 
 Do a quick query to test if the database has read in OK.
 
-     (d/q '[:find ?c :in $ :where [?c :gene/id "WBGene00018635"]] (d/db (d/connect uri)))
-     gives:
-     #{[923589767780191]}
+```clojure
+(d/q '[:find ?c :in $ :where [?c :gene/id "WBGene00018635"]] (d/db (d/connect uri)))
+;; outputs e.g: #{[923589767780191]}   
+```
 
 ## When import has finished
 
 Once you're happy with it, you'll probably want to do:
 
-     (d/transact con [{:db/id #db/id[:db.part/user] 
-                       :db/excise :importer/temp}])
+```clojure
+(d/transact con [{:db/id #db/id[:db.part/user] 
+                  :db/excise :importer/temp}])
+```
 
 To clear-out all the import scaffolding IDs.  Note that while the transaction will complete very quickly, the actual excision job runs asynchronously and will take quite a while (1 hour?).  You'll still see the :importer/temp attributes until the whole excision has completed.
 
@@ -135,7 +151,11 @@ To clear-out all the import scaffolding IDs.  Note that while the transaction wi
 
 Finally, the DB storage will be quite big at this point.  You can save much space by doing a `datomic backup-db`, then a `datomic restore-db` into clean storage.
 
-Command  ./bin/datomic -Xmx4g -Xms4g backup-db "datomic:free://localhost:4334/WS251" "file:/datastore/datomic/dumps/WS251_dump_backup"
+Command:
+
+```bash
+./bin/datomic -Xmx4g -Xms4g backup-db "datomic:free://localhost:4334/WS251" "file:/datastore/datomic/dumps/WS251_dump_backup"
+```
 
 Basically: backup-db, kill the transactor, delete the "data" directory, restart the transactor, then run restore-db.
 
@@ -148,30 +168,34 @@ Shut down all unused repls and groovey shells using up memory otherwise you will
 
 Make the dump directory and set it to be group writeable, then dump into it:
 
-        % sudo mkdir -p /datastore/datomic/dumps/WS250_dump
-        % sudo chmod g+w /datastore/datomic/dumps/WS250_dump
-        % bin/datomic -Xmx4g -Xms4g backup-db "datomic:free://localhost:4334/WS250" "file:/datastore/datomic/dumps/WS250_dump"
-
+```bash
+sudo mkdir -p /datastore/datomic/dumps/WS250_dump
+sudo chmod g+w /datastore/datomic/dumps/WS250_dump
+bin/datomic -Xmx4g -Xms4g backup-db "datomic:free://localhost:4334/WS250" "file:/datastore/datomic/dumps/WS250_dump"
+```
 ### To restore the database
 
 If you wish to restore to a fresh data file, then remove the old 'data' directory (as pointed to by the transactor config file) and restart the transactor:
 
-Kill the transactor (use 'ps -eF | grep datomic.launcher' to find the PID of the transactor)
+Kill the transactor (use `ps -eF | grep datomic.launcher` to find the PID of the transactor)
 
 Delete or Move away the directory holding the storage file: '/mnt/data/datomic-free-0.9.5130/data'
 
 Start the transactor again:
 
-        ;; start a screen or tmux session for the transactor to run in
-        % screen -S transactor -h 10000	
-        % cd /mnt/data/ datomic-free-0.9.5130
-        % export XMX=-Xmx4G
-        % sudo  bin/transactor -Xmx4G -Xms4G config/transactor.properties &
+```bash
+# start a screen or tmux session for the transactor to run in
+screen -S transactor -h 10000	
+cd /mnt/data/ datomic-free-0.9.5130
+export XMX=-Xmx4G
+sudo bin/transactor -Xmx4G -Xms4G config/transactor.properties &
+```
 
 The transactor must now be running.
 
-        % bin/datomic -Xmx4g -Xms4g restore-db "file:datastore/datomic/backups/database_name_dump" "datomic:free://localhost:4334/name_of_database"
-
+```bash
+bin/datomic -Xmx4g -Xms4g restore-db "file:datastore/datomic/backups/database_name_dump" "datomic:free://localhost:4334/name_of_database"
+```
 Restore can be used to rename a database.
 
 You cannot restore a single database to two different URIs (two names) within the same storage. i.e. you cannot make a copy of a database with a different name in the same storage file.
@@ -179,5 +203,3 @@ You cannot restore a single database to two different URIs (two names) within th
 You must kill and restart peers (repls) and transactors after a restore. 
 
 Time ~ 5 mins reading geneace into an existing storage file
-
-
