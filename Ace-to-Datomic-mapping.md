@@ -79,7 +79,7 @@ This results in:
 - A namespace for the positional values of a version-change record (`gene.version-change`)
 - An attribute within that namespace for each positional value.
 
-By default, the value attributes are named based on their types, vut this can be overriden based on naming hints in the augmented models file.
+By default, the value attributes are named based on their types, but this can be overriden based on naming hints in the augmented models file.
 
 Note that there aren't any schema elements directly reflecting the hash-model.  The schema generator will have given that model its own namespace (in this case "gene-history-action") and attributes from that namespace can be used directly.  But for the benefit of curation tools, etc., namespaces referred to by hash-models are recorded in `:pace/use-ns` attributes on the component entities.
 
