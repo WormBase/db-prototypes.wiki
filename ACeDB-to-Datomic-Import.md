@@ -9,26 +9,28 @@ Once the dump is complete, I usually compress it with gzip (ace files are huge! 
 On the development server you can run the following command to get the latest release:
 
 ```bash
-     tar -zcvf acedb-WS25-2015-09-04.tar.gz /usr/local/wormbase/tmp/staging/<release>/acedmp
+tar -zcvf acedb-WS25-2015-09-04.tar.gz /usr/local/wormbase/tmp/staging/<release>/acedmp
 ```
 
 Once on the computer the data will be loaded from unzip the folder and then zip the individual ace file:
 
 ```bash
-      tar xvfz acedb-WS250-2015-09-04.tar.gz  #to extract the directory
+# to extract the directory:
+tar xvfz acedb-WS250-2015-09-04.tar.gz  
       
-      for file in $(ls *.ace); do gzip "$file"; done # to zip each file in the directory individually
+# to zip each file in the directory individually
+for file in $(ls *.ace); do gzip "$file"; done 
 ```
 
 Here is a script that I used to zip the files and rename them according to how the import script requires them.
 
 ```bash
-      a=1
-      for i in *.ace.gz; do
-             new=$(printf "dump_2015-02-19_A.%d.ace.gz" "$a") #04 pad to length of 4
-             mv -- "$i" "$new"
-             let a=a+1
-      done    
+a=1
+for i in *.ace.gz; do
+    new=$(printf "dump_2015-02-19_A.%d.ace.gz" "$a") #04 pad to length of 4
+    mv -- "$i" "$new"
+    let a=a+1
+done    
 ```
 
 Then secure copy the file onto the machine you are working on
@@ -45,8 +47,8 @@ Then secure copy the file onto the machine you are working on
 To get information on what the ACeDB to Datomic import tool provides run the following command
 
 ```bash
-    cd db/pseudoace;  
-    lein run ace-to-datomic --help
+cd db/pseudoace;  
+lein run ace-to-datomic --help
 ```
 
 ```
@@ -89,8 +91,6 @@ Not required, but potentially useful to see what's going on.
 
 This assumes that the acefiles are gzipped, which saves lots of space and certainly won't harm performance.  The log files are also written in gzip format (specifically, sequences of short gzip streams -- which are legal).
 
- 
-
 ## Sorting log segments (10h 40 min)
 
 Sort in timestamp order because datomic needs this. This bit is currently done from the shell.  Some segments are large and take a while to sort -- it may be possible to improve this by throwing RAM at the problem...
@@ -98,7 +98,6 @@ Sort in timestamp order because datomic needs this. This bit is currently done f
 ## Playing logs back into Datomic 
 
     approximately 36 hours and requires at least 120GB of disk space
-
 
 ## Test it works
 
