@@ -15,7 +15,7 @@ Any node in the model can be annotated with an alternate name which can be used 
 
 ## XREF directionality 
 
-"Outbound" ends of XREF links should be marked "YESXREF".  "Inbound" ends should be marked NOXREF.
+"Outbound" ends of XREF links should be marked "OUTXREF".  "Inbound" ends should be marked INXREF.
 
 
 ## FILL_DEFAULT 
